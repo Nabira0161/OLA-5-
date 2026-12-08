@@ -24,7 +24,7 @@ soegninger <- c(
 )
 
 # forbind til MySQL og start Chrome
-con <- dbConnect(MySQL(), user = "root", password = Sys.getenv("MYSQL_PW"), dbname = "bilbasen_ola5_opgave2")
+con <- dbConnect(MySQL(), user = "root", password = Sys.getenv("MYSQL_PW"), dbname = "bilbasen_ola5opg2")
 set_chrome_args(c(default_chrome_args(), "--no-sandbox"))
 b <- ChromoteSession$new()
 
