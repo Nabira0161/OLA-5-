@@ -1,5 +1,6 @@
 # OLA5 Opgave 2: Scrape VW ID.5 og ID.7 fra Bilbasen og gem i MySQL
 # Køres på Ubuntu af cron. Kodeordet ligger i ~/.Renviron.
+# Nu med tryCatch, så en side der fejler ikke stopper kørslen.
 
 library(DBI)
 library(RMySQL)
@@ -35,9 +36,16 @@ scrape <- function(url) {
   df <- data.frame()
   
   for (side in 1:25) {
-    b$Page$navigate(paste0(url, "&page=", side))
-    Sys.sleep(5)
-    html <- read_html(b$Runtime$evaluate("document.documentElement.outerHTML")$result$value)
+    # tryCatch: fejler en side, skrives fejlen i loggen, og vi går videre til næste side
+    html <- tryCatch({
+      b$Page$navigate(paste0(url, "&page=", side))
+      Sys.sleep(5)
+      read_html(b$Runtime$evaluate("document.documentElement.outerHTML")$result$value)
+    }, error = function(e) {
+      logbesked(paste("FEJL på side", side, ":", conditionMessage(e)))
+      NULL
+    })
+    if (is.null(html)) next
     
     annoncer <- html_elements(html, "article[data-e2e='search-result-card']")   # én pr. bil
     if (length(annoncer) == 0) break
