@@ -8,11 +8,11 @@
 -- koersel     = logning af hver kørsel
 -- =====================================================================
 
-CREATE DATABASE IF NOT EXISTS bilbasen_ola5_opgave2
+CREATE DATABASE IF NOT EXISTS bilbasen_ola5opg2
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_danish_ci;
 
-USE bilbasen_ola5_opgave2;
+USE bilbasen_ola5opg2;
 
 -- bil: én række pr. bil
 CREATE TABLE IF NOT EXISTS bil (
